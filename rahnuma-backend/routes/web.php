@@ -10,7 +10,7 @@ Route::get('/',[MarketplaceController::class,'home'])->name('home');
 Route::get('/properties',[MarketplaceController::class,'properties'])->name('marketplace.properties');
 Route::get('/properties/{property}/quick',[MarketplaceController::class,'quickProperty'])->name('marketplace.property.quick');
 Route::get('/properties/{property}',[MarketplaceController::class,'property'])->name('marketplace.property');
-Route::post('/properties/{property}/inquiry',[MarketplaceController::class,'inquiry'])->name('marketplace.inquiry');
+Route::post('/properties/{property}/inquiry',[MarketplaceController::class,'inquiry'])->name('marketplace.inquiry')->middleware('throttle:10,1');
 Route::get('/rahnama/{agency:slug}',[MarketplaceController::class,'agency'])->name('marketplace.agency');
 Route::get('/nearby-rahnamas',[MarketplaceController::class,'nearby'])->name('marketplace.nearby');
 Route::get('/locations/districts/{province}',[MarketplaceController::class,'districts'])->name('marketplace.districts');
@@ -18,7 +18,7 @@ Route::get('/locations/areas/{district}',[MarketplaceController::class,'areas'])
 Route::get('/rahnamas',[MarketplaceController::class,'agencies'])->name('marketplace.agencies');
 Route::get('/verify',[MarketplaceController::class,'verify'])->name('verify.form');
 Route::get('/verify/{code}',[MarketplaceController::class,'verify'])->name('verify');
-Route::get('/login',[AuthController::class,'showLogin'])->name('login');Route::post('/login',[AuthController::class,'login']);Route::post('/logout',[AuthController::class,'logout'])->middleware('auth')->name('logout');Route::get('/locale/{locale}',[AuthController::class,'locale'])->name('locale');
+Route::get('/login',[AuthController::class,'showLogin'])->name('login');Route::post('/login',[AuthController::class,'login'])->middleware('throttle:10,1');Route::post('/logout',[AuthController::class,'logout'])->middleware('auth')->name('logout');Route::get('/locale/{locale}',[AuthController::class,'locale'])->name('locale');
 Route::middleware(['auth','tenant','tenant.access'])->prefix('workspace')->name('tenant.')->group(function(){
  Route::get('/',TenantDashboard::class)->name('dashboard');
  Route::get('lookup/{type}',LookupController::class)->whereIn('type',['owners','customers','properties','transactions','users'])->name('lookup');
